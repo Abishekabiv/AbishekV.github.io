@@ -17,5 +17,11 @@ window.PROFILE = {
   ],
   experience: [],
   resume: "", // Upload resume.pdf into this folder, then set to "./resume.pdf".
-  links: [{ label: "GitHub", url: "https://github.com/Abishekabiv" }]
+  // Replace each # with a public profile URL to activate its icon.
+  links: [
+    { label: "LinkedIn", url: "#" },
+    { label: "GitHub", url: "https://github.com/Abishekabiv" },
+    { label: "Instagram", url: "#" },
+    { label: "X", url: "#" }
+  ]
 };

@@ -79,3 +79,17 @@ body {
   .graph-caption {bottom:10px}
 }
 @media(forced-colors:active){.monogram{color:CanvasText}}
+
+.contact-links {display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.contact-links .social {
+  --tile:var(--panel2);display:grid;justify-items:center;gap:3px;background:none;
+  color:var(--text);font-size:13px;font-weight:600;border:none;padding:0;min-width:78px;
+}
+.social-icon {display:grid;place-items:center;width:52px;height:52px;border-radius:16px;
+  background:linear-gradient(160deg,#ffffff31,transparent 54%),var(--tile);
+  border:1px solid var(--line);box-shadow:var(--edge);margin-bottom:5px;transition:transform .2s}
+.social small {color:var(--muted);font-weight:400;font-size:11px}
+a.social small {color:var(--accent)}
+a.social:is(:hover,:focus-visible) .social-icon {transform:translateY(-3px);border-color:var(--accent)}
+@media(max-width:760px){.contact {flex-direction:column;align-items:start}.contact-links{width:100%}}
+@media(max-width:445px){.contact-links{grid-template-columns:repeat(2,1fr);row-gap:18px}}
