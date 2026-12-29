@@ -93,3 +93,17 @@ a.social small {color:var(--accent)}
 a.social:is(:hover,:focus-visible) .social-icon {transform:translateY(-3px);border-color:var(--accent)}
 @media(max-width:760px){.contact {flex-direction:column;align-items:start}.contact-links{width:100%}}
 @media(max-width:445px){.contact-links{grid-template-columns:repeat(2,1fr);row-gap:18px}}
+
+/* Profile portrait in a polished glass rim */
+.hero-graphic::before {display:none}
+.portrait {
+  position:relative;width:min(66%,316px);aspect-ratio:1;padding:6px;border-radius:50%;
+  background:linear-gradient(145deg,#fff 4%,#8ae4ff 21%,#2e67ab 47%,#8ebdff 70%,#ecffff 85%,#427ae1);
+  box-shadow:0 0 0 1px #bcefff77,0 0 30px #1bafff55,0 16px 46px #05184645,inset 0 1px 3px white;
+}
+.portrait img {display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;background:white}
+.portrait::after {
+  content:"";position:absolute;inset:5px;border-radius:50%;pointer-events:none;
+  box-shadow:inset 0 0 0 1px #ffffffaa,inset 0 -5px 14px #10377e24;
+}
+@media(max-width:800px){.portrait{width:min(74%,196px);padding:5px}.hero-graphic{padding-bottom:20px}}
