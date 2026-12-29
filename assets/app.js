@@ -24,8 +24,8 @@ function renderProjects(){
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;render();});
 $("closeDialog").onclick=()=>$("projectDialog").close();
 $("projectDialog").addEventListener("click",e=>{if(e.target===$("projectDialog"))$("projectDialog").close();});
-function theme(t){document.documentElement.dataset.theme=t;$("theme").textContent=t==="dark"?"☼":"☾";$("theme").setAttribute("aria-label","Switch to "+(t==="dark"?"light":"dark")+" theme");try{localStorage.setItem("portfolio-theme",t);}catch{}}
-let preferred="dark";try{preferred=localStorage.getItem("portfolio-theme")||"dark";}catch{}theme(preferred==="light"?"light":"dark");$("theme").onclick=()=>theme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+
+
 render();
 
 function socialLink({label,url}) {
