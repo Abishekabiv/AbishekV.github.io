@@ -11,6 +11,7 @@ function render(){
  $("focusList").replaceChildren(...p.focus.map(v=>el("li",v)));$("skills").replaceChildren(...p.skills.map(v=>el("span",v,"tag")));
  $("certs").replaceChildren(...(p.certifications.length?p.certifications.map(v=>el("p",v)): [el("p","Certifications will be added here.")]));
  $("timeline").replaceChildren(...(p.experience.length?p.experience.map(x=>{const item=el("div",null,"timeline-entry");item.append(el("small",x.period),el("h3",x.role),el("p",x.company),el("p",view==="technical"&&x.technical?x.technical:x.description));return item;}):[el("p","Professional experience will be added here.")]));
+ $("schools").replaceChildren(...p.education.map(x=>{const item=el("div",null,"timeline-entry");item.append(el("small",x.period),el("h3",x.degree),el("p",x.school));return item;}));
  const resume=safeUrl(p.resume);$("resumeLink").hidden=!resume;if(resume){$("resumeLink").href=resume;$("resumeLink").setAttribute("download","");}fill("resumeStatus",resume?"Download my latest résumé as a PDF.":"Résumé coming soon.");
  $("links").replaceChildren(...p.links.map(socialLink));
  renderProjects();
@@ -18,7 +19,7 @@ function render(){
 function renderProjects(){
  const categories=["All",...new Set(p.projects.map(x=>x.category))];
  $("filters").replaceChildren(...categories.map(c=>{const b=el("button",c);b.type="button";b.setAttribute("aria-pressed",String(c===filter));b.onclick=()=>{filter=c;renderProjects();[...$("filters").children].find(n=>n.textContent===c)?.focus();};return b;}));
- $("projects").replaceChildren(...p.projects.filter(x=>filter==="All"||x.category===filter).map(x=>{const card=el("article",null,"card project"),art=el("div",null,"project-visual"),meta=el("div",null,"project-meta"),button=el("button","Project details ↗","details");art.setAttribute("aria-hidden","true");art.append(el("span",x.icon));meta.append(el("span",x.category),el("span",x.placeholder?"Preview":"Case study"));button.type="button";button.onclick=()=>{const d=$("dialogContent");d.replaceChildren(el("h2",x.title),el("p",view==="technical"?x.technical:x.summary),el("p",x.details),tags(x.tags));$("projectDialog").showModal();};card.append(art,meta,el("h3",x.title),el("p",view==="technical"?x.technical:x.summary),tags(x.tags),button);return card;}));
+ $("projects").replaceChildren(...p.projects.filter(x=>filter==="All"||x.category===filter).map(x=>{const card=el("article",null,"card project"),art=el("div",null,"project-visual"),meta=el("div",null,"project-meta"),button=el("button","Learn more ↗","details");art.setAttribute("aria-hidden","true");art.append(el("span",x.icon));meta.append(el("span",x.category));button.type="button";button.onclick=()=>{const d=$("dialogContent");d.replaceChildren(el("h2",x.title),el("p",view==="technical"?x.technical:x.summary),el("p",x.details),tags(x.tags));$("projectDialog").showModal();};card.append(art,meta,el("h3",x.title),el("p",view==="technical"?x.technical:x.summary),tags(x.tags),button);return card;}));
 }
 document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;render();});
 $("closeDialog").onclick=()=>$("projectDialog").close();
